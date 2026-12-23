@@ -1,0 +1,19 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Tayfly.UI.App"
+             Name="Tayfly"
+             RequestedThemeVariant="Dark">
+  <Application.Resources>
+    <!-- Replaced at run time by the chosen palette, see Palette.cs -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#4DD6E0" />
+    <SolidColorBrush x:Key="HeroBrush" Color="#B8D5F8" />
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme>
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Dark" Accent="#5A6A80" RegionColor="#0B0B0C" />
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="/UI/Theme.axaml" />
+  </Application.Styles>
+</Application>

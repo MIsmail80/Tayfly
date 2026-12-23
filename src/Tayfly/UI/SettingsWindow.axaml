@@ -1,0 +1,283 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Tayfly.UI.SettingsWindow"
+        Title="Tayfly Options" Width="860" Height="640" MinWidth="780" MinHeight="520"
+        WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
+        Background="{DynamicResource Page}" Foreground="{DynamicResource Text}" FontSize="14.5">
+  <Grid RowDefinitions="Auto,*,Auto">
+    <!-- Header: also moves the window -->
+    <Grid x:Name="Header" Background="Transparent" ColumnDefinitions="*,Auto,*" Margin="18,14,14,10">
+      <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+        <Image x:Name="Logo" Width="36" Height="36" />
+        <TextBlock x:Name="ProductText" FontSize="18" FontWeight="Medium" VerticalAlignment="Center" />
+      </StackPanel>
+      <Border Classes="track" Grid.Column="1" Background="{DynamicResource Card}">
+        <StackPanel Orientation="Horizontal">
+          <RadioButton x:Name="TabGeneral" Theme="{StaticResource Segment}" GroupName="tabs" Content="General" IsChecked="True" />
+          <RadioButton x:Name="TabKeys" Theme="{StaticResource Segment}" GroupName="tabs" Content="Keys" />
+          <RadioButton x:Name="TabLook" Theme="{StaticResource Segment}" GroupName="tabs" Content="Look" />
+          <RadioButton x:Name="TabApps" Theme="{StaticResource Segment}" GroupName="tabs" Content="Apps" />
+          <RadioButton x:Name="TabAbout" Theme="{StaticResource Segment}" GroupName="tabs" Content="About" />
+        </StackPanel>
+      </Border>
+      <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button x:Name="MinimizeButton" Theme="{StaticResource Round}" Background="{DynamicResource Card}" AutomationProperties.Name="Minimize">
+          <Path Data="M0,0 H11" Stroke="{DynamicResource Text}" StrokeThickness="1.5" />
+        </Button>
+        <Button x:Name="CloseButton" Theme="{StaticResource Round}" Background="{DynamicResource Card}" AutomationProperties.Name="Close">
+          <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="{DynamicResource Text}" StrokeThickness="1.5" />
+        </Button>
+      </StackPanel>
+    </Grid>
+
+    <ScrollViewer Grid.Row="1">
+      <Panel Margin="18,4,18,8">
+
+        <!-- General -->
+        <StackPanel x:Name="PageGeneral" Spacing="12">
+          <Border x:Name="Hero" Background="{DynamicResource HeroBrush}" CornerRadius="22" Padding="24,20" TextElement.Foreground="#121214">
+            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+              <TextBlock Text="Translate into" Classes="title" />
+              <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10">
+                <TextBlock x:Name="EnabledText" VerticalAlignment="Center" FontWeight="Medium" />
+                <ToggleButton x:Name="EnabledSwitch" Theme="{StaticResource Switch}" Background="#55121214" AutomationProperties.Name="Enabled" />
+              </StackPanel>
+              <ComboBox x:Name="TargetLang" Grid.Row="1" FontSize="42" MinWidth="320" Padding="0,2,0,6" Margin="0,8,0,10" HorizontalAlignment="Left">
+                <ComboBox.Resources>
+                  <SolidColorBrush x:Key="ComboBoxBackground" Color="Transparent" />
+                  <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="Transparent" />
+                  <SolidColorBrush x:Key="ComboBoxBackgroundPressed" Color="Transparent" />
+                  <SolidColorBrush x:Key="ComboBoxForeground" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxForegroundPointerOver" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxForegroundPressed" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxForegroundFocused" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxForegroundFocusedPressed" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxDropDownGlyphForeground" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundPointerOver" Color="#121214" />
+                  <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundFocused" Color="#121214" />
+                </ComboBox.Resources>
+                <ComboBox.Styles>
+                  <Style Selector="ComboBoxItem"><Setter Property="FontSize" Value="14.5" /><Setter Property="Foreground" Value="#F5F5F7" /></Style>
+                </ComboBox.Styles>
+              </ComboBox>
+              <Border Grid.Row="2" Background="White" CornerRadius="99" Padding="14,6" HorizontalAlignment="Left">
+                <TextBlock x:Name="HeroNote" FontWeight="Medium" FontSize="13.5" />
+              </Border>
+            </Grid>
+          </Border>
+
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="title" Text="Translate from" />
+                <ComboBox x:Name="FromLang" HorizontalAlignment="Stretch" />
+                <TextBlock Classes="note" Text="Selected text is always autodetected." />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Grid.Column="1">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="title" Text="Reverse translate to" />
+                <ComboBox x:Name="ReverseLang" HorizontalAlignment="Stretch" />
+                <TextBlock Classes="note" Text="Used for words already in the 'Translate into' language." />
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Border Classes="card">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="title" Text="Translate when I" />
+                <Border Classes="track">
+                  <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="ByPoint" Theme="{StaticResource Segment}" GroupName="by" Content="Point at a word" />
+                    <RadioButton x:Name="ByClick" Theme="{StaticResource Segment}" GroupName="by" Content="Click a word" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+            <Border x:Name="DelayCard" Classes="card" Grid.Column="1">
+              <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+                <TextBlock Classes="title" Text="Wait before showing" Grid.ColumnSpan="2" />
+                <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" Width="112">
+                  <TextBlock x:Name="DelayText" Classes="number" />
+                  <TextBlock Classes="note" Text="ms" VerticalAlignment="Bottom" Margin="0,0,0,8" />
+                </StackPanel>
+                <Slider x:Name="Delay" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="2000" TickFrequency="50" IsSnapToTickEnabled="True" SmallChange="50" LargeChange="100" AutomationProperties.Name="Delay" />
+              </Grid>
+            </Border>
+          </Grid>
+
+          <Border x:Name="StartupCard" Classes="card">
+            <DockPanel>
+              <ToggleButton x:Name="StartWithSystem" DockPanel.Dock="Right" Theme="{StaticResource Switch}" AutomationProperties.Name="Start with Windows" />
+              <TextBlock Classes="title" Text="Start when I sign in to Windows" VerticalAlignment="Center" />
+            </DockPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- Keys -->
+        <StackPanel x:Name="PageKeys" Spacing="12" IsVisible="False">
+          <Border Classes="card">
+            <StackPanel Spacing="16">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Left" Classes="title" Text="Show translations only while I hold a key" VerticalAlignment="Center" />
+                <ComboBox x:Name="TriggerKeyBox" HorizontalAlignment="Right" MinWidth="130" AutomationProperties.Name="Key to hold" />
+              </DockPanel>
+              <DockPanel>
+                <ToggleButton x:Name="WordKeyOnly" DockPanel.Dock="Right" Theme="{StaticResource Switch}" AutomationProperties.Name="Key for words" />
+                <TextBlock Text="For words" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+              </DockPanel>
+              <DockPanel>
+                <ToggleButton x:Name="SelectionKeyOnly" DockPanel.Dock="Right" Theme="{StaticResource Switch}" AutomationProperties.Name="Key for selected text" />
+                <TextBlock Text="For selected text" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+              </DockPanel>
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <DockPanel>
+              <ToggleButton x:Name="Tts" DockPanel.Dock="Right" Theme="{StaticResource Switch}" Margin="14,0,0,0" AutomationProperties.Name="Text to speech" />
+              <ComboBox x:Name="TtsKey" DockPanel.Dock="Right" MinWidth="130" AutomationProperties.Name="Text to speech key" />
+              <StackPanel Spacing="4">
+                <TextBlock Classes="title" Text="Read the word aloud" />
+                <TextBlock Classes="note" Text="Press the key while the translation is showing. Escape stops it." />
+              </StackPanel>
+            </DockPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="14">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="title" Text="Global shortcuts" />
+                <TextBlock Classes="note" Text="Click a box and press the keys together, for example Ctrl+Alt+T. Backspace clears it." />
+              </StackPanel>
+              <DockPanel>
+                <TextBox x:Name="TypeHotkey" DockPanel.Dock="Right" Width="220" IsReadOnly="True" PlaceholderText="Not set" AutomationProperties.Name="Type and translate shortcut" />
+                <TextBlock Text="Type and translate" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+              </DockPanel>
+              <DockPanel>
+                <TextBox x:Name="CopyHotkey" DockPanel.Dock="Right" Width="220" IsReadOnly="True" PlaceholderText="Not set" AutomationProperties.Name="Copy translation shortcut" />
+                <TextBlock Text="Copy translation" Foreground="{DynamicResource Muted}" VerticalAlignment="Center" />
+              </DockPanel>
+              <TextBlock x:Name="ProblemText" Foreground="{DynamicResource Problem}" TextWrapping="Wrap" IsVisible="False" />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- Look -->
+        <StackPanel x:Name="PageLook" Spacing="12" IsVisible="False">
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <StackPanel Spacing="12">
+              <Border Classes="card">
+                <StackPanel Spacing="14">
+                  <TextBlock Classes="title" Text="Palette" />
+                  <WrapPanel x:Name="Palettes" />
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <StackPanel Spacing="12">
+                  <TextBlock Classes="title" Text="Popup theme" />
+                  <Border Classes="track">
+                    <StackPanel Orientation="Horizontal">
+                      <RadioButton x:Name="ThemeDark" Theme="{StaticResource Segment}" GroupName="theme" Content="Dark" />
+                      <RadioButton x:Name="ThemeLight" Theme="{StaticResource Segment}" GroupName="theme" Content="Light" />
+                      <RadioButton x:Name="ThemeAuto" Theme="{StaticResource Segment}" GroupName="theme" Content="Same as system" />
+                    </StackPanel>
+                  </Border>
+                </StackPanel>
+              </Border>
+              <Border Classes="card">
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="Auto,*">
+                  <TextBlock Classes="title" Text="Font size" Grid.ColumnSpan="2" />
+                  <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="4" Width="80">
+                    <TextBlock x:Name="FontSizeText" Classes="number" />
+                    <TextBlock Classes="note" Text="px" VerticalAlignment="Bottom" Margin="0,0,0,8" />
+                  </StackPanel>
+                  <Slider x:Name="FontSizeBox" Grid.Row="1" Grid.Column="1" Minimum="10" Maximum="24" TickFrequency="1" IsSnapToTickEnabled="True" SmallChange="1" LargeChange="2" AutomationProperties.Name="Font size" />
+                </Grid>
+              </Border>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Spacing="12">
+              <Border Classes="card" MinHeight="230">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Top" Classes="title" Text="Preview" />
+                  <Panel x:Name="Preview" Margin="0,16,0,8" />
+                </DockPanel>
+              </Border>
+              <Border Classes="card">
+                <DockPanel>
+                  <ToggleButton x:Name="ShowFromLang" DockPanel.Dock="Right" Theme="{StaticResource Switch}" AutomationProperties.Name="Show source language" />
+                  <TextBlock Text="Show the 'translated from' language" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+              <Border Classes="card">
+                <DockPanel>
+                  <ToggleButton x:Name="ShowOops" DockPanel.Dock="Right" Theme="{StaticResource Switch}" AutomationProperties.Name="Show no translation message" />
+                  <TextBlock Text="Tell me when no translation is found" VerticalAlignment="Center" />
+                </DockPanel>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </StackPanel>
+
+        <!-- Apps -->
+        <StackPanel x:Name="PageApps" Spacing="12" IsVisible="False">
+          <TextBlock Classes="note" Text="Enter a program name or part of a window title, for example winword.exe or YouTube." Margin="4,0" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+            <Border Classes="card">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="title" Text="Don't translate in" />
+                <StackPanel x:Name="ExceptApps" Spacing="8" />
+              </StackPanel>
+            </Border>
+            <Border Classes="card" Grid.Column="1">
+              <StackPanel Spacing="12">
+                <TextBlock Classes="title" Text="Only translate in" />
+                <StackPanel x:Name="OnlyApps" Spacing="8" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+
+        <!-- About -->
+        <StackPanel x:Name="PageAbout" Spacing="12" IsVisible="False">
+          <Border Background="{DynamicResource HeroBrush}" CornerRadius="22" Padding="24,22" TextElement.Foreground="#121214">
+            <StackPanel Orientation="Horizontal" Spacing="20">
+              <Image x:Name="AboutLogo" Width="84" Height="84" />
+              <StackPanel VerticalAlignment="Center" Spacing="8">
+                <TextBlock x:Name="AboutName" FontSize="36" />
+                <Border Background="White" CornerRadius="99" Padding="14,6" HorizontalAlignment="Left">
+                  <TextBlock x:Name="AboutVersion" FontWeight="Medium" FontSize="13.5" />
+                </Border>
+              </StackPanel>
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="14">
+              <TextBlock Text="Point at any word on the screen, in any program, and see its translation." TextWrapping="Wrap" />
+              <StackPanel x:Name="AboutRows" Spacing="10" />
+              <Button x:Name="RepositoryButton" Theme="{StaticResource Round}" Padding="18,0" HorizontalAlignment="Left" Content="View the source code" />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="title" Text="Your privacy" />
+              <TextBlock Classes="note" Text="The words you point at are sent to Google Translate, and nothing else leaves this computer. There are no accounts, statistics or ads. Password fields are skipped. Settings are stored only on this computer." />
+            </StackPanel>
+          </Border>
+          <Border Classes="card">
+            <StackPanel Spacing="6">
+              <TextBlock Classes="title" Text="Credits" />
+              <TextBlock Classes="note" Text="Inspired by the TransOver browser extension. Built with .NET and Avalonia. Fonts: Figtree and IBM Plex Sans Arabic (SIL Open Font License). Not affiliated with Google." />
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Panel>
+    </ScrollViewer>
+
+    <DockPanel Grid.Row="2" Margin="24,6,24,14">
+      <TextBlock x:Name="SavedText" DockPanel.Dock="Right" Text="Saved" FontSize="13" Foreground="{DynamicResource AccentBrush}" Opacity="0">
+        <TextBlock.Transitions><Transitions><DoubleTransition Property="Opacity" Duration="0:0:0.25" /></Transitions></TextBlock.Transitions>
+      </TextBlock>
+      <TextBlock x:Name="FooterText" Classes="note" Text="Closing this window keeps the app running. Its icon is in the tray, next to the clock." />
+    </DockPanel>
+  </Grid>
+</Window>

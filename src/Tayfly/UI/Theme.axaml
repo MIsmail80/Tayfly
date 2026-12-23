@@ -1,0 +1,128 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <SolidColorBrush x:Key="Page" Color="#0B0B0C" />
+    <SolidColorBrush x:Key="Card" Color="#1C1C1E" />
+    <SolidColorBrush x:Key="Track" Color="#161618" />
+    <SolidColorBrush x:Key="Field" Color="#2A2A2D" />
+    <SolidColorBrush x:Key="FieldHover" Color="#343438" />
+    <SolidColorBrush x:Key="Edge" Color="#2E2E32" />
+    <SolidColorBrush x:Key="Text" Color="#F5F5F7" />
+    <SolidColorBrush x:Key="Muted" Color="#9A9AA0" />
+    <SolidColorBrush x:Key="Problem" Color="#F78FA7" />
+
+    <CornerRadius x:Key="ControlCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">16</CornerRadius>
+    <StaticResource x:Key="ComboBoxBackground" ResourceKey="Field" />
+    <StaticResource x:Key="ComboBoxBackgroundPointerOver" ResourceKey="FieldHover" />
+    <StaticResource x:Key="ComboBoxBackgroundPressed" ResourceKey="FieldHover" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushPressed" Color="Transparent" />
+    <StaticResource x:Key="ComboBoxBackgroundDisabled" ResourceKey="Track" />
+    <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="Transparent" />
+    <SolidColorBrush x:Key="SliderTrackFill" Color="#3A3A3E" />
+    <SolidColorBrush x:Key="SliderTrackFillPointerOver" Color="#3A3A3E" />
+    <SolidColorBrush x:Key="SliderTrackFillPressed" Color="#3A3A3E" />
+    <SolidColorBrush x:Key="SliderTrackValueFill" Color="#D0D0D6" />
+    <SolidColorBrush x:Key="SliderTrackValueFillPointerOver" Color="#D0D0D6" />
+    <SolidColorBrush x:Key="SliderTrackValueFillPressed" Color="#D0D0D6" />
+    <SolidColorBrush x:Key="SliderThumbBackground" Color="#FAFAFC" />
+    <SolidColorBrush x:Key="SliderThumbBackgroundPointerOver" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SliderThumbBackgroundPressed" Color="#FFFFFF" />
+    <StaticResource x:Key="ComboBoxDropDownBackground" ResourceKey="Card" />
+    <StaticResource x:Key="ComboBoxDropDownBorderBrush" ResourceKey="Edge" />
+    <StaticResource x:Key="TextControlBackground" ResourceKey="Field" />
+    <StaticResource x:Key="TextControlBackgroundPointerOver" ResourceKey="FieldHover" />
+    <StaticResource x:Key="TextControlBackgroundFocused" ResourceKey="Field" />
+    <SolidColorBrush x:Key="TextControlBorderBrush" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="Transparent" />
+    <SolidColorBrush x:Key="TextControlBorderBrushFocused" Color="#8A8A90" />
+
+    <!-- On/off switch -->
+    <ControlTheme x:Key="Switch" TargetType="ToggleButton">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="Background" Value="#3A3A3E" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Track" Width="46" Height="26" CornerRadius="13" Background="{TemplateBinding Background}">
+            <Ellipse Name="Knob" Width="20" Height="20" Fill="White" HorizontalAlignment="Left" Margin="3,0" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked /template/ Border#Track"><Setter Property="Background" Value="{DynamicResource AccentBrush}" /></Style>
+      <Style Selector="^:checked /template/ Ellipse#Knob"><Setter Property="HorizontalAlignment" Value="Right" /><Setter Property="Fill" Value="#141416" /></Style>
+      <Style Selector="^:focus-visible /template/ Border#Track"><Setter Property="BoxShadow" Value="0 0 0 2 #F5F5F7" /></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
+    </ControlTheme>
+
+    <!-- One option of a segmented pill -->
+    <ControlTheme x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Foreground" Value="{DynamicResource Muted}" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="Padding" Value="16,8" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Pill" CornerRadius="99" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" HorizontalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover"><Setter Property="Foreground" Value="{DynamicResource Text}" /></Style>
+      <Style Selector="^:checked"><Setter Property="Background" Value="#FAFAFC" /><Setter Property="Foreground" Value="#111113" /></Style>
+      <Style Selector="^:focus-visible /template/ Border#Pill"><Setter Property="BoxShadow" Value="0 0 0 2 #8A8A90" /></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
+    </ControlTheme>
+
+    <!-- Round colour swatch -->
+    <ControlTheme x:Key="Swatch" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <StackPanel Spacing="6" Width="72">
+            <Border Name="Ring" Width="52" Height="52" CornerRadius="26" BorderThickness="2" BorderBrush="Transparent" Padding="4" HorizontalAlignment="Center">
+              <Ellipse Fill="{TemplateBinding Background}" />
+            </Border>
+            <ContentPresenter Content="{TemplateBinding Content}" FontSize="13" HorizontalAlignment="Center" />
+          </StackPanel>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:checked /template/ Border#Ring"><Setter Property="BorderBrush" Value="#F5F5F7" /></Style>
+      <Style Selector="^:focus-visible /template/ Border#Ring"><Setter Property="BorderBrush" Value="#8A8A90" /></Style>
+    </ControlTheme>
+
+    <!-- Plain round or pill button -->
+    <ControlTheme x:Key="Round" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand" />
+      <Setter Property="Background" Value="{DynamicResource Field}" />
+      <Setter Property="Foreground" Value="{DynamicResource Text}" />
+      <Setter Property="FontWeight" Value="Medium" />
+      <Setter Property="MinWidth" Value="38" />
+      <Setter Property="Height" Value="38" />
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="Shape" CornerRadius="19" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+            <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+        </ControlTemplate>
+      </Setter>
+      <Style Selector="^:pointerover /template/ Border#Shape"><Setter Property="Opacity" Value="0.8" /></Style>
+      <Style Selector="^:focus-visible /template/ Border#Shape"><Setter Property="BoxShadow" Value="0 0 0 2 #8A8A90" /></Style>
+      <Style Selector="^:disabled"><Setter Property="Opacity" Value="0.35" /></Style>
+    </ControlTheme>
+  </Styles.Resources>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource Card}" /><Setter Property="CornerRadius" Value="20" /><Setter Property="Padding" Value="20,16" />
+  </Style>
+  <Style Selector="Border.track">
+    <Setter Property="Background" Value="{DynamicResource Track}" /><Setter Property="CornerRadius" Value="99" /><Setter Property="Padding" Value="4" /><Setter Property="HorizontalAlignment" Value="Left" />
+  </Style>
+  <Style Selector="TextBlock.title"><Setter Property="FontSize" Value="16" /><Setter Property="FontWeight" Value="Medium" /></Style>
+  <Style Selector="TextBlock.note"><Setter Property="Foreground" Value="{DynamicResource Muted}" /><Setter Property="FontSize" Value="13" /><Setter Property="TextWrapping" Value="Wrap" /></Style>
+  <Style Selector="TextBlock.number"><Setter Property="FontSize" Value="30" /></Style>
+  <Style Selector="ComboBox"><Setter Property="MinHeight" Value="38" /><Setter Property="MaxDropDownHeight" Value="340" /></Style>
+  <Style Selector="TextBox"><Setter Property="MinHeight" Value="38" /><Setter Property="VerticalContentAlignment" Value="Center" /><Setter Property="Padding" Value="12,6" /></Style>
+</Styles>
