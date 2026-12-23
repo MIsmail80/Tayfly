@@ -9,13 +9,13 @@ A desktop version of the idea behind the [TransOver](https://chromewebstore.goog
 
 ## Use
 
-Run `Tayfly.exe`. On the first run, choose **Translate into**; every change is saved at once. Closing the window keeps the app running in the tray (behind the arrow next to the clock):
+On the first run, agree that the text is sent to Google Translate, then choose **Translate into**; every change is saved at once. Closing the window keeps the app running in the tray (behind the arrow next to the clock):
 
 - left click: "Type and translate"
 - right click: menu (disable, settings, exit)
 
 Select text and rest the mouse on it to translate the whole selection.
-Settings are stored in `%APPDATA%\Tayfly\settings.json`, errors in `errors.log` next to it.
+Settings are stored in `%APPDATA%\Tayfly\settings.json`, errors in `errors.log` next to it (the Microsoft Store version has a private copy of this folder).
 
 ## Build
 
@@ -25,6 +25,8 @@ Needs the .NET 10 SDK.
     dotnet publish src/Tayfly -c Release -f net10.0-windows10.0.19041.0 -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish/win-x64
 
 For macOS or Linux use `-f net10.0 -r osx-arm64` or `-r linux-x64`.
+
+The Microsoft Store package is built with `packaging/build.ps1`; its logos come from `packaging/make-assets.ps1`.
 
 ## How it works
 

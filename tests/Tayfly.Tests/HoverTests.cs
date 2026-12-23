@@ -45,7 +45,7 @@ public class HoverTests
 
     private readonly FakePlatform _os = new();
     private readonly FakePopup _popup = new();
-    private readonly Settings _s = new() { TargetLang = "ar" };
+    private readonly Settings _s = new() { TargetLang = "ar", OnlineTranslationAccepted = true };
     private readonly HoverController _c;
     public HoverTests() => _c = new(_os, new Translator(new(new Answer())), _popup, () => _s);
 
@@ -102,6 +102,20 @@ public class HoverTests
         _c.Step(1400);
         Assert.True(await Shown());
         Assert.Equal("two words", _popup.Word);
+    }
+
+    [Fact]
+    public async Task NothingIsSentWithoutConsent()
+    {
+        _s.OnlineTranslationAccepted = false;
+        _os.Selection = new("two words", true);
+        Move(100, 0);
+        _c.Step(700);
+        Assert.False(await NotShown());
+        _s.TranslateBy = TranslateBy.Click;
+        _os.IsLeftButtonDown = true; _c.Step(1025);
+        _os.IsLeftButtonDown = false; _c.Step(1050);
+        Assert.False(await NotShown());
     }
 
     [Fact]

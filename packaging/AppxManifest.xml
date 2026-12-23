@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+         xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+         xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+         xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+         IgnorableNamespaces="uap desktop rescap">
+  <!-- Identity and PublisherDisplayName come from Partner Center and must match it exactly. build.ps1 sets the version. -->
+  <Identity Name="mismail.Tayfly" Publisher="CN=2D3FA3A4-95B6-449C-81F6-5E56D0305FF0" Version="0.0.0.0" ProcessorArchitecture="x64" />
+  <Properties>
+    <DisplayName>Tayfly</DisplayName>
+    <PublisherDisplayName>mismail</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+  <Applications>
+    <Application Id="Tayfly" Executable="Tayfly.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Tayfly" Description="Point at any word on the screen and see its translation."
+                          BackgroundColor="transparent" Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile Square71x71Logo="Assets\Square71x71Logo.png" Wide310x150Logo="Assets\Wide310x150Logo.png" Square310x310Logo="Assets\Square310x310Logo.png" />
+      </uap:VisualElements>
+      <Extensions>
+        <!-- Off until the user turns on "Start when I sign in to Windows". The id is also used in WindowsPlatform.cs. -->
+        <desktop:Extension Category="windows.startupTask" Executable="Tayfly.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="TayflyStartup" Enabled="false" DisplayName="Tayfly" />
+        </desktop:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

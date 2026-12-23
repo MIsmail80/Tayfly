@@ -108,6 +108,14 @@ public sealed class HoverController(IPlatform platform, Translator translator, I
         }
     }
 
+    /// <summary>Drops the current translation and anything being read aloud.</summary>
+    public void Stop()
+    {
+        _request.Cancel();
+        _speech.Cancel();
+        popup.Hide();
+    }
+
     private void Dismiss()
     {
         _stopAt = null;
@@ -117,7 +125,7 @@ public sealed class HoverController(IPlatform platform, Translator translator, I
 
     private void Start(Settings s, (int X, int Y) pos, bool word, bool selection, bool pointerInside)
     {
-        if (s.TargetLang.Length == 0 || s.DisableEverywhere || !(word || selection)) return;
+        if (!s.OnlineTranslationAccepted || s.TargetLang.Length == 0 || s.DisableEverywhere || !(word || selection)) return;
         _request.Cancel();
         _request = new();
         var ct = _request.Token;
@@ -153,7 +161,7 @@ public sealed class HoverController(IPlatform platform, Translator translator, I
 
     public void Speak()
     {
-        if (Last is not { } t) return;
+        if (Last is not { } t || !settings().OnlineTranslationAccepted) return;
         _speech.Cancel();
         _speech = new();
         var ct = _speech.Token;

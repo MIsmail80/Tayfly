@@ -22,6 +22,8 @@ public partial class SettingsWindow : Window
     /// <summary>Stores the settings and returns the hotkeys that another program already uses.</summary>
     public event Func<Settings, IReadOnlyList<GlobalHotkey>>? Saved;
 
+    public event Action? ConsentWithdrawn;
+
     public SettingsWindow() : this(() => new Settings(), PlatformFactory.Create()) { } // for the XAML previewer
 
     public SettingsWindow(Func<Settings> current, IPlatform platform)
@@ -63,11 +65,9 @@ public partial class SettingsWindow : Window
         }
         AboutRows.IsVisible = AboutRows.Children.Count > 0;
         RepositoryButton.IsVisible = AppInfo.Repository.Length > 0;
-        RepositoryButton.Click += async (_, _) =>
-        {
-            try { await Launcher.LaunchUriAsync(new Uri(AppInfo.Repository)); }
-            catch (Exception e) { Log.Error(e); }
-        };
+        RepositoryButton.Click += (_, _) => App.OpenLink(this, AppInfo.Repository);
+        PrivacyButton.Click += (_, _) => App.OpenLink(this, AppInfo.PrivacyPolicy);
+        WithdrawButton.Click += (_, _) => ConsentWithdrawn?.Invoke();
     }
 
     private void Load(Settings s)
@@ -247,6 +247,7 @@ public partial class SettingsWindow : Window
         return new Settings
         {
             Version = now.Version,
+            OnlineTranslationAccepted = now.OnlineTranslationAccepted,
             TargetLang = LanguageBox.Value(TargetLang),
             FromLang = LanguageBox.Value(FromLang),
             ReverseLang = LanguageBox.Value(ReverseLang),
@@ -276,12 +277,23 @@ public partial class SettingsWindow : Window
     {
         _save.Stop();
         var s = Read();
-        if (_platform.SupportsHover && _platform.StartWithSystem != (StartWithSystem.IsChecked == true))
-            _platform.StartWithSystem = StartWithSystem.IsChecked == true;
+        var startup = StartWithSystem.IsChecked == true;
+        var startupRefused = false;
+        if (_platform.SupportsHover && _platform.StartWithSystem != startup)
+        {
+            _platform.StartWithSystem = startup;
+            startupRefused = _platform.StartWithSystem != startup;
+            if (startupRefused)
+            {
+                _loading = true;
+                StartWithSystem.IsChecked = !startup;
+                _loading = false;
+            }
+        }
 
         var failed = Saved?.Invoke(s) ?? [];
-        ProblemText.IsVisible = failed.Count > 0;
-        ProblemText.Text = "Already used by another program: " + string.Join(", ",
+        ProblemText.IsVisible = failed.Count > 0 || startupRefused;
+        ProblemText.Text = startupRefused ? "Windows did not change this. Use Settings > Apps > Startup." : "Already used by another program: " + string.Join(", ",
             failed.Select(f => f == GlobalHotkey.TypeAndTranslate ? s.TypeAndTranslateHotkey : s.CopyTranslationHotkey));
         SavedText.Opacity = 1;
         _flash.Stop();

@@ -1,0 +1,33 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="Tayfly.UI.ConsentWindow"
+        Title="Welcome to Tayfly" Width="560" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterScreen" WindowDecorations="BorderOnly"
+        Background="{DynamicResource Page}" Foreground="{DynamicResource Text}" FontSize="14.5">
+  <StackPanel x:Name="Root" Background="Transparent" Margin="24" Spacing="14">
+    <StackPanel Orientation="Horizontal" Spacing="14">
+      <Image x:Name="Logo" Width="48" Height="48" />
+      <TextBlock Text="Before you start" FontSize="26" FontWeight="Medium" VerticalAlignment="Center" />
+    </StackPanel>
+    <Border Background="{DynamicResource HeroBrush}" CornerRadius="22" Padding="22,18" TextElement.Foreground="#121214">
+      <StackPanel Spacing="6">
+        <TextBlock Classes="title" Text="Your text is sent to Google Translate" />
+        <TextBlock TextWrapping="Wrap" Text="To translate, Tayfly sends the words you point at, select or type to Google over the internet. This can include personal information that is on your screen. Google also sees your IP address." />
+      </StackPanel>
+    </Border>
+    <Border Classes="card">
+      <StackPanel Spacing="8">
+        <TextBlock TextWrapping="Wrap" Text="Nothing is sent to the makers of Tayfly, and translated text is not saved on your computer." />
+        <TextBlock Classes="note" Text="You can pause Tayfly from the tray, exclude programs under Apps, or withdraw this permission under About." />
+      </StackPanel>
+    </Border>
+    <WrapPanel>
+      <Button x:Name="PolicyButton" Theme="{StaticResource Round}" Background="{DynamicResource Card}" Padding="16,0" Margin="0,0,8,0" Content="Tayfly privacy policy" />
+      <Button x:Name="GooglePolicyButton" Theme="{StaticResource Round}" Background="{DynamicResource Card}" Padding="16,0" Content="Google privacy policy" />
+    </WrapPanel>
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right" Margin="0,6,0,0">
+      <Button x:Name="QuitButton" Theme="{StaticResource Round}" Background="{DynamicResource Card}" Height="44" Padding="20,0" Content="Decline and quit" IsCancel="True" />
+      <Button x:Name="AgreeButton" Theme="{StaticResource Round}" Background="#FAFAFC" Foreground="#111113" Height="44" Padding="22,0" Content="Agree and continue" />
+    </StackPanel>
+  </StackPanel>
+</Window>

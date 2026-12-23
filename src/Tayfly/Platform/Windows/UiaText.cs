@@ -50,6 +50,8 @@ internal sealed class UiaText
         return new(null, false);
     }
 
+    public bool HasTextAt(int x, int y) => ElementAt(new tagPOINT { x = x, y = y }) is { } element && TextPattern(element) is not null;
+
     public CapturedText? SelectionAt(int x, int y, bool requirePointerInside)
     {
         var element = requirePointerInside

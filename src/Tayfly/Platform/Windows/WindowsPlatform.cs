@@ -3,6 +3,7 @@ using System.Runtime.InteropServices.WindowsRuntime;
 using System.Text;
 using Tayfly.Core;
 using Microsoft.Win32;
+using Windows.ApplicationModel;
 using Windows.Media.Core;
 using Windows.Media.Playback;
 using Windows.Storage.Streams;
@@ -92,8 +93,15 @@ public sealed class WindowsPlatform : IPlatform
         return root != IntPtr.Zero && (ClassName(root) != "Chrome_WidgetWin_1" || Browsers.Contains(Describe(root)?.Process ?? ""));
     }
 
-    public async Task<CapturedText?> CaptureSelectionAsync(int x, int y, bool requirePointerInside, CancellationToken ct) =>
-        AllowsUia(x, y) ? await UiaAsync(u => u.SelectionAt(x, y, requirePointerInside), ct) : null;
+    public async Task<CapturedText?> CaptureSelectionAsync(int x, int y, bool requirePointerInside, CancellationToken ct)
+    {
+        if (!AllowsUia(x, y)) return null;
+        // A browser prepares the text of its pages only when it is first asked for it, so the first answer is empty.
+        if (ClassName(RootAt(x, y)) == "Chrome_WidgetWin_1")
+            for (var i = 0; i < 3 && await UiaAsync(u => u.HasTextAt(x, y) ? "" : null, ct) is null; i++)
+                await Task.Delay(120, ct);
+        return await UiaAsync(u => u.SelectionAt(x, y, requirePointerInside), ct);
+    }
 
     public async Task<CapturedText?> CaptureWordAsync(int x, int y, string fromLang, CancellationToken ct)
     {
@@ -167,15 +175,40 @@ public sealed class WindowsPlatform : IPlatform
         return vk != 0;
     }
 
+    /// <summary>A Store package has a private copy of the registry, so Windows starts it through a startup task instead.</summary>
+    private static readonly bool IsPackaged = IsPackagedNow();
+
+    private static bool IsPackagedNow()
+    {
+        var length = 0;
+        return GetCurrentPackageFullName(ref length, IntPtr.Zero) != 15700; // APPMODEL_ERROR_NO_PACKAGE
+    }
+
+    // On a pool thread, so that waiting cannot block the UI thread's own message queue.
+    private static T WithStartupTask<T>(Func<StartupTask, Task<T>> use) =>
+        Task.Run(async () => await use(await StartupTask.GetAsync("TayflyStartup"))).GetAwaiter().GetResult();
+
     public bool StartWithSystem
     {
         get
         {
+            if (IsPackaged)
+                return WithStartupTask(t => Task.FromResult(t.State is StartupTaskState.Enabled or StartupTaskState.EnabledByPolicy));
             using var key = Registry.CurrentUser.OpenSubKey(RunKey);
             return key?.GetValue(AppName) is not null;
         }
         set
         {
+            if (IsPackaged)
+            {
+                WithStartupTask(async t =>
+                {
+                    if (value) await t.RequestEnableAsync(); // stays off if the user turned it off in Windows
+                    else t.Disable();
+                    return true;
+                });
+                return;
+            }
             using var key = Registry.CurrentUser.CreateSubKey(RunKey);
             if (value) key.SetValue(AppName, $"\"{Environment.ProcessPath}\"");
             else key.DeleteValue(AppName, throwOnMissingValue: false);

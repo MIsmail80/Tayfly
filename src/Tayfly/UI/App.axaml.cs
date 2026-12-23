@@ -28,6 +28,8 @@ public sealed class App : Application
     private NativeMenuItem _disableItem = null!;
     private SettingsWindow? _settingsWindow;
     private TypeTranslateWindow? _typeWindow;
+    private ConsentWindow? _consentWindow;
+    private bool _exiting;
 
     public override void Initialize() => AvaloniaXamlLoader.Load(this);
 
@@ -48,9 +50,10 @@ public sealed class App : Application
             ApplyHotkeys();
             SecondInstance.Listen(() => Dispatcher.UIThread.Post(OpenSettings));
 
+            desktop.ShutdownRequested += (_, _) => _exiting = true;
             desktop.Exit += (_, _) => { _stop.Cancel(); _tray.Dispose(); _platform.Dispose(); };
             if (_platform.SupportsHover) _ = Task.Run(RunHoverAsync);
-            if (_settings.TargetLang.Length == 0) OpenSettings(); // first run
+            if (!_settings.OnlineTranslationAccepted || _settings.TargetLang.Length == 0) OpenSettings(); // first run
         }
         base.OnFrameworkInitializationCompleted();
     }
@@ -88,7 +91,7 @@ public sealed class App : Application
                 _disableItem,
                 Item("Settings...", OpenSettings),
                 new NativeMenuItemSeparator(),
-                Item("Exit", () => desktop.Shutdown()),
+                Item("Exit", () => { _exiting = true; desktop.Shutdown(); }),
             ],
         };
         _tray.Clicked += (_, _) => ToggleTypeWindow();
@@ -139,8 +142,51 @@ public sealed class App : Application
         catch (Exception e) { Log.Error(e); }
     }
 
+    public static async void OpenLink(TopLevel owner, string address)
+    {
+        try { await owner.Launcher.LaunchUriAsync(new Uri(address)); }
+        catch (Exception e) { Log.Error(e); }
+    }
+
+    /// <returns>True when the user has agreed. Otherwise asks, and continues with <paramref name="next"/> after "Agree".</returns>
+    private bool HasConsent(Action next)
+    {
+        if (_settings.OnlineTranslationAccepted) return true;
+        if (_consentWindow is null)
+        {
+            var window = _consentWindow = new ConsentWindow();
+            window.Closed += (_, _) =>
+            {
+                _consentWindow = null;
+                if (!window.Agreed)
+                {
+                    if (!_exiting) (ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)?.Shutdown();
+                    return;
+                }
+                _settings.OnlineTranslationAccepted = true;
+                SaveSettings();
+                if (_settings.TargetLang.Length == 0) OpenSettings();
+                else next();
+            };
+            window.Show();
+        }
+        _consentWindow.Activate();
+        return false;
+    }
+
+    private void WithdrawConsent()
+    {
+        _settingsWindow?.Close(); // saves pending changes first
+        _typeWindow?.Close();
+        _settings.OnlineTranslationAccepted = false;
+        _hover.Stop();
+        SaveSettings();
+        HasConsent(OpenSettings);
+    }
+
     private void OpenSettings()
     {
+        if (!HasConsent(OpenSettings)) return;
         if (_settingsWindow is null)
         {
             _settingsWindow = new SettingsWindow(() => _settings, _platform);
@@ -150,6 +196,7 @@ public sealed class App : Application
                 SaveSettings();
                 return ApplyHotkeys();
             };
+            _settingsWindow.ConsentWithdrawn += WithdrawConsent;
             _settingsWindow.Closed += (_, _) => _settingsWindow = null;
             _settingsWindow.Show();
         }
@@ -159,6 +206,7 @@ public sealed class App : Application
     private void ToggleTypeWindow()
     {
         if (_typeWindow is not null) { _typeWindow.Close(); return; }
+        if (!HasConsent(ToggleTypeWindow)) return;
         var app = _platform.ForegroundWindow() is { IsOwn: false } current ? current : _hover.LastApp;
         _typeWindow = new TypeTranslateWindow(_settings, app?.Process);
         _typeWindow.TranslateRequested += TranslateTypedAsync;

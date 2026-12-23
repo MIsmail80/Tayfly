@@ -13,6 +13,9 @@ public sealed class Settings
 {
     private const int CurrentVersion = 2;
 
+    /// <summary>The user agreed that text is sent to Google. Nothing is sent before that.</summary>
+    public bool OnlineTranslationAccepted { get; set; }
+
     /// <summary>Empty until the user picks a language; nothing is translated before that.</summary>
     public string TargetLang { get; set; } = "";
     public string FromLang { get; set; } = "auto";

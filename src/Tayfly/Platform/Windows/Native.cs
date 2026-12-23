@@ -68,6 +68,8 @@ internal static class Native
     [DllImport("gdi32.dll")]
     public static extern bool StretchBlt(IntPtr dst, int x, int y, int w, int h, IntPtr src, int sx, int sy, int sw, int sh, uint rop);
 
+    [DllImport("kernel32.dll")] public static extern int GetCurrentPackageFullName(ref int length, IntPtr name);
+
     public static string ClassName(IntPtr hwnd)
     {
         var s = new StringBuilder(256);
