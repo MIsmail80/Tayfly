@@ -3,6 +3,10 @@
 Point at any word on the screen, in any program, and see its translation next to the mouse.
 A desktop version of the idea behind the [TransOver](https://chromewebstore.google.com/detail/transover/aggiiclaiamajehmlfpkjmlbadmkledi) Chrome extension.
 
+<a href="https://apps.microsoft.com/detail/9PJBN1LKLZXB"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" width="200"></a>
+
+Free, for Windows 10 (version 2004 or later) and Windows 11, 64-bit.
+
 ![The popup](docs/popup.png)
 
 ![The settings](docs/settings.png)
